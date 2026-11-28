@@ -19,7 +19,7 @@ Real problems hit during this lab and how they were resolved. Documented for fut
 | 9 | Can't find ISO in file picker | ✅ Resolved | ISO in `~/lab/iso/` (outside project folder) | Use Cmd+Shift+G → paste full path; or symlink `lab` into project folder |
 | 10 | Shared directory read-only / fiddly | ✅ Resolved | VirtFS needs guest-side mount | Skip shared dir; use scp/curl instead |
 | 11 | RHEL registration required post-install | ✅ Resolved | RHEL needs free Developer subscription activation | `subscription-manager register && attach --auto` |
-| 12 | Kickstart hostname hardcoded to rhel-node1 | ✅ Resolved | ks.cfg used for both VMs without parameterization | Fix after install: `sudo hostnamectl set-hostname rhel-node2` |
+
 | 13 | `systemctl --user` fails with "failed to connect to bus: no medium found" | ✅ Resolved | D-Bus session bus not available in non-interactive/SSH contexts; `XDG_RUNTIME_DIR` not set | Set `export XDG_RUNTIME_DIR=/run/user/$(id -u)` before running systemctl --user commands |
 | 14 | Podman container running but `curl localhost:8080` returns "connection reset by peer" | ⚠️ Open | App process inside container not responding (possible port-binding or process crash); rootless podman networking on RHEL can be finicky | Check `podman logs`, `podman exec ... ps aux`, port mapping; force-remove and recreate container; if persistent, debug with `podman exec` into container |
 | 15 | `podman` command not found after install | ✅ Resolved | dnf install didn't commit (transaction error or installed on wrong VM) | Reinstall with `sudo dnf install -y podman`, verify `podman --version` before switching networks |
@@ -32,7 +32,7 @@ Real problems hit during this lab and how they were resolved. Documented for fut
 | # | Problem | Status | Root cause | Fix |
 |---|---|---|---|---|
 | 19 | RHEL registration required post-install | ✅ Resolved | RHEL needs free Developer subscription activation | `subscription-manager register && attach --auto` |
-| 20 | Kickstart hostname hardcoded to rhel-node1 | ✅ Resolved | ks.cfg used for both VMs without parameterization | Fix after install: `sudo hostnamectl set-hostname rhel-node2` |
+
 | 21 | Boot ISO network fetch slow/hanging | ✅ Resolved | Red Hat CDN throttles package downloads | Use DVD ISO (12 GB, fully offline) for reliable, fast installs |
 
 ## Key lessons learned
@@ -41,7 +41,7 @@ Real problems hit during this lab and how they were resolved. Documented for fut
 2. **Eject the ISO immediately after install** — otherwise the VM boots back into the installer.
 3. **Stop other VMs during install** — resource contention makes the RHEL installer unusable.
 4. **Install spice-vdagent early** — clipboard sharing saves enormous time for the rest of the lab.
-5. **Kickstart (ks.cfg) eliminates GUI clicking** but still needs the network fetch (or DVD ISO) for packages.
+5. **Unattended installs (kickstart) eliminate GUI clicking** but still need the network fetch (or DVD ISO) for packages.
 6. **Use consistent credentials** (`labuser` / same password) across all VMs to simplify scp/SSH.
 7. **Document problems as they happen** — they become valuable troubleshooting experience for interviews.
 8. **Apple Virtualization backend doesn't support clipboard sharing** — use QEMU backend if copy-paste is needed, or use scp/curl workarounds.

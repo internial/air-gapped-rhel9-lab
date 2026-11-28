@@ -4,13 +4,12 @@
 Install RHEL 9 on two VMs, configure air-gapped networking, harden firewall/SELinux, and verify baseline.
 
 ## Prerequisites
-- UTM installed; RHEL 9 ARM64 ISO; kickstart file `ks.cfg`.
+- UTM installed; RHEL 9 ARM64 ISO.
 
 ## Steps
 
 ### 1. Create VMs
-- UTM → New VM → Linux → use ISO. 2 CPU / 2 GB RAM / 12 GB disk.
-- Attach `ks.cfg` as second CD (or pass `inst.ks=...`).
+- UTM → New VM → Linux → use ISO. 2 CPU / 2 GB RAM / 10 GB disk.
 - Name them `rhel-node1`, `rhel-node2`. Repeat.
 
 ### 2. Register (while online)

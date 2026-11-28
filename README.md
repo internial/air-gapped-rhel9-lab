@@ -36,7 +36,6 @@ app/          # Python status service + Dockerfile
 manifests/    # Kubernetes manifests (Deployment + Service)
 scripts/      # 00..06 automation scripts
 docs/         # 01 SOP, 02 test log, 03 root-cause report, 04 troubleshooting
-ks.cfg        # Unattended RHEL 9 kickstart
 screenshots/  # Verification screenshots
 ```
 
