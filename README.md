@@ -38,10 +38,3 @@ ks.cfg        # Unattended RHEL 9 kickstart
 
 ## Quick Start
 See `docs/01_INSTALLATION_AND_CHECKOUT_SOP.md`.
-
-## Resume Bullet
-Air-Gapped RHEL 9 System Integration & Container Test Lab | RHEL 9, Docker, Podman, Kubernetes (kubectl), Bash
-Provisioned and configured a multi-node, air-gapped Red Hat Enterprise Linux (RHEL 9) environment from ISO media using minimal install baselines, custom LVM partitioning, and static host-only network isolation.
-Packaged application images offline with Docker, transferred archives via virtual media, and deployed rootless Podman containers managed by systemd under enforcing SELinux policies.
-Deployed an offline two-node K3s cluster and executed kubectl operations (apply, get, logs, delete) to validate multi-node workload orchestration and automated pod failover.
-Authored formal installation procedures (SOPs), test verification logs, and root-cause failure reports to validate system readiness and document corrective actions.
