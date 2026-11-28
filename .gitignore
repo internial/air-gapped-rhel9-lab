@@ -1,0 +1,12 @@
+# Offline artifacts (large, not committed)
+*.tar
+*.iso
+k3s
+transfer/
+lab
+*.img
+# Python
+__pycache__/
+*.pyc
+# OS
+.DS_Store
